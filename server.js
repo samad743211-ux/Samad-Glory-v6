@@ -584,10 +584,14 @@ app.post("/api/guild/requests", requireRole("user"), (req, res) => {
   });
 });
 
-app.use((err, req, res, _next) => {
-  console.error("Server error:", err.message);
-  res.status(500).json({ error: "Internal server error" });
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    status: "OK",
+    message: "SAMAD GLORY V6 API is running"
+  });
 });
+
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`SAMAD GLORY V6 API listening on port ${PORT}`);
